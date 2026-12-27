@@ -5,37 +5,79 @@ class Program
 
     // 1) Сколько пар предмета subject в неделю.
     // Пример: CountSubject(расписание, "Математика") → 3
-    static int CountSubject(Lesson[] lessons, string subject)
+   static int CountSubject(Lesson[] lessons, string subject)
+{
+    int count = 0;
+    foreach (Lesson lesson in lessons)
     {
-        // TODO: напишите решение здесь
-        return 0;
+        if (lesson.Subject == subject)
+            count++;
     }
+    return count;
+}
 
-    // 2) День (1–6), в который больше всего пар. Если таких дней несколько — самый ранний.
-    //    Если пар нет совсем — 0.
-    static int BusiestDay(Lesson[] lessons)
+static int BusiestDay(Lesson[] lessons)
+{
+    int bestDay = 0, bestCount = 0;
+    for (int day = 1; day <= 6; day++)
     {
-        // TODO: напишите решение здесь
-        return 0;
+        int count = 0;
+        foreach (Lesson lesson in lessons)
+        {
+            if (lesson.Day == day)
+                count++;
+        }
+        if (count > bestCount)
+        {
+            bestCount = count;
+            bestDay = day;
+        }
     }
+    return bestDay;
+}
 
-    // 3) Сколько «окон» в день day: свободных пар между первой и последней парой этого дня.
-    //    Пары 1, 3 и 6 → окна 2, 4, 5 → 3. Если в этот день пар нет — 0.
-    static int Windows(Lesson[] lessons, int day)
+static int Windows(Lesson[] lessons, int day)
+{
+    int first = 0, last = 0, count = 0;
+    for (int pair = 1; pair <= 6; pair++)
     {
-        // TODO: напишите решение здесь
+        foreach (Lesson lesson in lessons)
+        {
+            if (lesson.Day == day && lesson.Pair == pair)
+            {
+                if (first == 0)
+                    first = pair;
+                last = pair;
+                count++;
+                break;
+            }
+        }
+    }
+    if (count == 0)
         return 0;
-    }
+    return last - first + 1 - count;
+}
 
-    // 4) Строка расписания на день: название дня, двоеточие и пары по порядку номеров через "; ".
-    //    Каждая пара — как её печатает Lesson.ToString(). Если пар нет — "<день>: нет пар".
-    //    Пары в lessons идут вперемешку, а в строке должны быть по возрастанию номера.
-    // Пример: "Сб: 2) Физическая культура, спортзал; 3) Математика, 214"
-    static string DayLine(Lesson[] lessons, int day)
+static string DayLine(Lesson[] lessons, int day)
+{
+    string result = "";
+    for (int pair = 1; pair <= 6; pair++)
     {
-        // TODO: напишите решение здесь
-        return "";
+        foreach (Lesson lesson in lessons)
+        {
+            if (lesson.Day == day && lesson.Pair == pair)
+            {
+                if (result != "")
+                    result += "; ";
+                result += lesson.ToString();
+            }
+        }
     }
+    if (result == "")
+        result = "нет пар";
+    string name = DayNames.Length > 7 ? DayNames[day] : DayNames[day - 1];
+    return name + ": " + result;
+}
 
     static void Main(string[] args)
     {
